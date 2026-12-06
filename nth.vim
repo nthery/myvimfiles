@@ -521,3 +521,10 @@ augroup Markdown
 augroup end
 
 " }}}
+
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+" signify plugin {{{
+"
+let g:signify_vcs_list = ['git']
+
+" }}}
