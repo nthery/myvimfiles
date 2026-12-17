@@ -11,3 +11,8 @@ sources nth.vim.
 To update all plugins to their tip do:
 
 	git submodule update --remote --rebase --recursive
+
+To add a new plugin (pathogen loads everything under bundle/):
+
+	git submodule add <url> bundle/<repo-name>
+	git commit
