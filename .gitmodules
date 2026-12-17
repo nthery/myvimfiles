@@ -73,3 +73,6 @@
 [submodule "bundle/sidekick.nvim"]
 	path = bundle/sidekick.nvim
 	url = https://github.com/folke/sidekick.nvim.git
+[submodule "bundle/vim-obsession"]
+	path = bundle/vim-obsession
+	url = https://github.com/tpope/vim-obsession.git
