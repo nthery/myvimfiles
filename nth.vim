@@ -177,8 +177,17 @@ set tags=.
 set showfulltag
 
 " Quickly change indentation style
-command! -nargs=1 IndentTab setlocal sts=<args> ts=<args> sw=<args> noet
-command! -nargs=1 IndentSpace setlocal sts=<args> sw=<args> et
+" Width defaults to 8 for IndentTab and 4 for IndentSpace.
+function! s:IndentTab(width)
+    let l:w = empty(a:width) ? 8 : a:width
+    execute 'setlocal sts=' . l:w . ' ts=' . l:w . ' sw=' . l:w . ' noet'
+endfunction
+function! s:IndentSpace(width)
+    let l:w = empty(a:width) ? 4 : a:width
+    execute 'setlocal sts=' . l:w . ' sw=' . l:w . ' et'
+endfunction
+command! -nargs=? IndentTab call s:IndentTab(<q-args>)
+command! -nargs=? IndentSpace call s:IndentSpace(<q-args>)
 
 " Populate args with all C/C++ files in given directory trees
 command! -nargs=+ -complete=dir ArgsC args `find <args> -name '*.[ch]' -o -name '*.[ch]pp'`
